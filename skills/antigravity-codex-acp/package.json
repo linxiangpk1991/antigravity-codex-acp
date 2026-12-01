@@ -1,0 +1,20 @@
+{
+  "name": "antigravity-codex-acp-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "description": "Cross-platform ACP bridge allowing Google Antigravity to orchestrate OpenAI Codex CLI",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "setup": "node ./scripts/setup.mjs",
+    "probe": "node ./scripts/codex-acp-runner.mjs probe",
+    "test": "node --test ../../tests/runner.test.mjs"
+  },
+  "dependencies": {
+    "@agentclientprotocol/codex-acp": "2.12.1",
+    "@agentclientprotocol/sdk": "2.12.0"
+  }
+}

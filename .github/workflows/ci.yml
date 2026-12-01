@@ -1,0 +1,34 @@
+name: ACP CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-tests:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm --prefix skills/antigravity-codex-acp ci
+      - name: Check syntax of all tracked ESM scripts
+        shell: bash
+        run: |
+          node --input-type=module -e '
+            import { execFileSync } from "node:child_process";
+            const files = execFileSync("git", ["ls-files", "-z"], { encoding: "utf8" }).split("\0");
+            for (const file of files.filter((name) => name.endsWith(".mjs"))) {
+              execFileSync(process.execPath, ["--check", file], { stdio: "inherit" });
+            }
+          '
+      - run: npm --prefix skills/antigravity-codex-acp test

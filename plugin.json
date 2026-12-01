@@ -1,0 +1,21 @@
+{
+  "name": "antigravity-codex-acp",
+  "displayName": "Codex ACP Bridge (OpenAI Codex × Gemini)",
+  "version": "1.0.0",
+  "description": "Orchestrate OpenAI Codex CLI (GPT-6.2 Astra, Sol, and custom models) inside Google Antigravity via native Agent Client Protocol (ACP). Supports read-only pre-dev architecture review, workspace coding delegation, mid-turn steering, session resume, and independent code review across Windows, macOS, and Linux.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "linxiangpk1991",
+    "url": "https://github.com/linxiangpk1991"
+  },
+  "homepage": "https://github.com/linxiangpk1991/antigravity-codex-acp#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/linxiangpk1991/antigravity-codex-acp.git"
+  },
+  "suggestedPrompts": [
+    "Probe my local Codex ACP connection and list available models and speed tiers",
+    "Have Astra 6.2 run a read-only architecture review on my current plan before coding",
+    "Delegate this backend module and unit tests to Sol 6.2, then verify the git diff"
+  ]
+}

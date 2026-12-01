@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Runtime ACP artifacts & logs
+**/.run.lock
+**/progress.json
+**/progress.json.*.tmp
+**/result.json
+**/result.json.*.tmp
+**/events.jsonl
+**/commands.jsonl
+**/stderr.log
+.acp-runs/
+tmp/
+scratch/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+.env
+.env.*
